@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prd
+    container_name: admin-app
+    restart: unless-stopped
+    volumes:
+      - .:/var/www
+    networks:
+      - admin
+
+  nginx:
+    image: nginx:alpine
+    container_name: admin-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - .:/var/www
+      - ./nginx/conf.d/admin.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - admin
+
+  queue-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.prd
+    container_name: admin-queue-worker
+    working_dir: /var/www
+    restart: unless-stopped
+    command: php artisan queue:work --sleep=3 --tries=3 --timeout=90
+    volumes:
+      - .:/var/www
+    networks:
+      - admin
+
+networks:
+  admin: {}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">JUAAB</title>
+  <rect width="512" height="512" rx="256" fill="#185f65"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="#ffffff" stroke-width="16"/>
+  <path d="M256 98c43 0 78 35 78 78 0 30-17 56-42 69 50 15 87 61 87 115H135c0-54 37-100 87-115-25-13-42-39-42-69 0-43 35-78 76-78z" fill="#ffffff"/>
+  <circle cx="256" cy="176" r="54" fill="#2b898f"/>
+  <path d="M152 360h208v38H152z" fill="#f9ae3b"/>
+  <text x="256" y="454" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" letter-spacing="8" fill="#185f65">JUAAB</text>
+</svg>
